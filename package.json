@@ -1,0 +1,25 @@
+{
+  "name": "galfort-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "postbuild": "node scripts/veon-event.mjs demo_build",
+    "test": "node --test \"src/lib/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.20.8",
+    "astro": "5.14.1",
+    "typescript": "5.9"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}

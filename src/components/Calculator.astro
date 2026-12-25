@@ -1,0 +1,180 @@
+---
+import Section from "./Section.astro";
+import { calculate, EXAMPLE, metaText, TEXT, formatNumber } from "../lib/calc";
+import { facadePlan, viewBox } from "../lib/drawing";
+import { email, phone } from "../data/company";
+
+const start = EXAMPLE.facade;
+const r = calculate("facade", start.a, start.b);
+if (r.status !== "ok") throw new Error("The example must be valid");
+const plan = facadePlan(r.a, r.b);
+---
+<Section id="rozrakhunok" rec="W-R003" class="calc">
+  <div class="container calc__grid" data-calculator>
+    <h2 class="visually-hidden">Розрахунок площі фасаду або перекриття</h2>
+
+    <div class="calc__plan" data-plan style={`--vw:${plan.width};--vh:${plan.height};--wall-w:${r.a};--wall-h:${r.b};--bays:${plan.bays}`}>
+      <div class="calc__area">
+        <div class="calc__canvas" data-canvas>
+          <svg data-svg class="is-first" role="img" aria-label="Схема: стіна 24 × 10 м, риштування на 8 секцій і 5 ярусів" viewBox={viewBox(plan)} preserveAspectRatio="none" set:html={plan.inner} />
+        </div>
+        <div class="dim dim--v">
+          <div class="dim__field">
+            <label for="size-b" data-label-b>Висота, м</label>
+            <input id="size-b" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="7" value={start.b} readonly aria-describedby="error-b calc-hint" />
+            <p class="dim__error" id="error-b" hidden>{TEXT.invalid}</p>
+          </div>
+        </div>
+        <div class="dim dim--h">
+          <div class="dim__field">
+            <label for="size-a">Довжина, м</label>
+            <input id="size-a" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="7" value={start.a} readonly aria-describedby="error-a calc-hint" />
+            <p class="dim__error" id="error-a" hidden>{TEXT.invalid}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="calc__hint" id="calc-hint" data-hint>Приклад: фасад 24&nbsp;×&nbsp;10&nbsp;м. Впишіть свої розміри на кресленні.</p>
+
+    <div class="calc__result">
+      <div class="calc__tabs" role="tablist" aria-label="Що рахуємо">
+        <button type="button" role="tab" id="tab-facade" aria-selected="true" aria-controls="calc-panel" data-mode="facade">Фасад</button>
+        <button type="button" role="tab" id="tab-slab" aria-selected="false" aria-controls="calc-panel" tabindex="-1" data-mode="slab">Перекриття</button>
+      </div>
+      <div id="calc-panel" role="tabpanel" aria-labelledby="tab-facade">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="calc__number display" data-number style="--n:3"><span data-area>{formatNumber(r.area)}</span> <span class="calc__unit">м²</span></p>
+          <p class="calc__meta" data-meta>{metaText(r)}</p>
+          <p class="calc__warn" data-warn hidden></p>
+        </div>
+        <p class="calc__note" data-note-main>Схематична оцінка, а не проєкт монтажу.</p>
+        <p class="calc__price">Вартість називає менеджер: вона залежить від площі, терміну й&nbsp;міста.</p>
+      </div>
+      <div class="calc__actions" data-actions>
+        <a class="btn" href="#size-a" data-send data-tel={phone.href}>Надіслати розрахунок</a>
+        <p class="calc__status" data-status role="status"></p>
+        <p class="calc__more">
+          <a class="link" href={phone.href}>Подзвонити й&nbsp;продиктувати</a>
+          <button class="link" type="button" data-copy>Скопіювати</button>
+        </p>
+        <details class="calc__extra">
+          <summary class="link">Додати місто й&nbsp;термін оренди</summary>
+          <div class="calc__extra-fields">
+            <p><label for="extra-city">Місто</label><input id="extra-city" autocomplete="address-level2" maxlength="80" /></p>
+            <p><label for="extra-term">Термін оренди</label><input id="extra-term" autocomplete="off" maxlength="80" /></p>
+          </div>
+        </details>
+      </div>
+      <noscript>
+        <p class="calc__noscript">Назвіть довжину й висоту менеджеру: <a href={phone.href}>{phone.text}</a> або <a href={`mailto:${email}`}>{email}</a>.</p>
+      </noscript>
+    </div>
+
+    <p class="calc__rest small" data-note-rest>Секція 3 × 2,1 м, як у моделі Professional. Кути, прорізи й запас не враховано; комплект і вартість визначає менеджер.</p>
+  </div>
+</Section>
+<script src="../scripts/calculator.ts"></script>
+<style is:global>
+  .calc { background: var(--color-wall); padding-block: 1.5rem 3rem; }
+  .calc__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+  /* The drawing: its box follows the proportions of the visitor's facade, so there is no spare height above it. */
+  .calc__plan { scroll-margin-top: calc(var(--header-h) + 1rem); --dim: 4.5rem; --dim-gap: .75rem; --max-h: 21.25rem; display: flex; justify-content: center; }
+  .calc__area { display: grid; grid-template-columns: var(--dim) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--dim-gap); width: min(100%, calc(var(--dim) + var(--dim-gap) + var(--max-h) * var(--vw) / var(--vh))); }
+  .calc__canvas { position: relative; grid-column: 2; container-type: inline-size; aspect-ratio: var(--vw) / var(--vh); align-self: end; }
+  .calc__canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+  .calc__canvas svg { --bay: calc(100cqw / max(var(--bays), 1)); }
+  .calc__canvas path, .calc__canvas rect { vector-effect: non-scaling-stroke; fill: none; }
+  .calc__canvas .s-wall { fill: var(--color-wall-light); }
+  .calc__canvas .s-slab { fill: var(--color-wall-light); stroke: var(--color-text); stroke-width: 3px; }
+  .calc__canvas .s-post { stroke: var(--color-accent); stroke-width: clamp(1px, var(--bay) * .06, 4px); }
+  .calc__canvas .s-foot { stroke: var(--color-accent); stroke-width: clamp(2px, var(--bay) * .08, 5px); }
+  .calc__canvas .s-rail, .calc__canvas .s-brace { stroke: var(--color-accent); stroke-width: 1.5px; }
+  .calc__canvas .s-deck { stroke: var(--color-text); stroke-width: clamp(1.5px, var(--bay) * .13, var(--deck)); }
+  .calc__canvas .is-leaving { inset: auto auto 0 0; pointer-events: none; }
+
+  /* Dimension lines carry the fields. */
+  .dim { position: relative; color: var(--color-text); }
+  .dim::before { content: ""; position: absolute; }
+  .dim--v { grid-column: 1; grid-row: 1; align-self: end; display: flex; align-items: center; justify-content: center; height: calc(100% * var(--wall-h) / var(--vh)); }
+  .dim--v::before { inset: 0 auto 0 calc(50% - .5rem); width: 1rem; border-block: 1.5px solid; background: linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; }
+  .dim--h { grid-column: 2; grid-row: 2; display: flex; justify-content: center; width: calc(100% * var(--wall-w) / var(--vw)); margin-top: 1rem; }
+  .dim--h::before { inset: 1rem 0 auto; height: 1rem; border-inline: 1.5px solid; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; }
+  /* Narrow wall: the field drops below its dimension line instead of covering it. */
+  .is-narrow .dim--h { padding-top: 1.25rem; }
+  .is-narrow .dim--h::before { inset: 0 0 auto; }
+  .calc__canvas svg { transition: opacity var(--dur-fast); }
+  .calc__canvas.is-stale svg { opacity: .35; }
+  .dim__field { position: relative; flex: none; background: var(--color-wall); }
+  .dim--v .dim__field { display: grid; justify-items: center; padding-bottom: .5rem; }
+  .dim--h .dim__field { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; padding-inline: .5rem; }
+  .dim label { font-size: var(--text-label); font-weight: 600; line-height: 1.6; white-space: nowrap; }
+  .dim input { width: 4.125rem; height: 3rem; padding: 0 .25rem; border: 2px solid var(--color-text); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font: 700 var(--text-field)/1 var(--font-display); text-align: center; }
+  .dim input[aria-invalid="true"] { border-color: var(--color-error); }
+  .dim__error { width: max-content; max-width: 11rem; padding: .25rem .5rem; border-radius: var(--radius); background: var(--color-surface); color: var(--color-error); font-size: var(--text-label); font-weight: 600; line-height: 1.35; }
+  .dim--v .dim__error { position: absolute; z-index: 2; top: 1.6rem; left: calc(100% + .5rem); }
+  .dim--h .dim__error { flex-basis: 100%; margin-top: .25rem; }
+
+  .calc__hint { margin-top: 1rem; font-weight: 600; }
+  .calc__result { margin-top: 1rem; container-type: inline-size; }
+  .calc__tabs { display: flex; gap: 1.25rem; }
+  .calc__tabs button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--color-accent-deep); font: 600 1.0625rem/1.2 var(--font-body); cursor: pointer; transition: color var(--dur-fast), border-color var(--dur-fast); }
+  .calc__tabs button[aria-selected="true"] { border-bottom-color: var(--color-text); color: var(--color-text); }
+  @media (hover: hover) { .calc__tabs button:hover { color: var(--color-text); } }
+  .calc__number { max-width: none; margin-top: .75rem; font-size: min(var(--text-figure), calc(100cqi / (var(--n) * .47 + .62))); line-height: .85; white-space: nowrap; letter-spacing: -.01em; }
+  .calc__number.is-void [data-area] { font-size: .5em; }
+  .calc__unit { margin-left: -.05em; font-size: .4em; letter-spacing: 0; }
+  .calc__meta { margin-top: 1rem; }
+  .calc__warn { margin-top: .5rem; font-weight: 600; }
+  .calc__note { margin-top: .5rem; font-weight: 600; }
+  .calc__price { margin-top: .5rem; }
+  .calc__actions { margin-top: 1.25rem; }
+  .calc__status:empty { display: none; }
+  .calc__status { margin-top: .5rem; font-weight: 600; }
+  .calc__more { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-top: .25rem; }
+  .calc__extra summary { list-style: none; }
+  .calc__extra summary::before { content: "+"; display: inline-block; width: 1em; }
+  .calc__extra[open] summary::before { content: "−"; }
+  .calc__extra summary::-webkit-details-marker { display: none; }
+  .calc__extra-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding-top: .5rem; }
+  .calc__extra-fields label { display: block; font-size: var(--text-label); font-weight: 600; }
+  .calc__extra-fields input { width: 100%; height: 3rem; padding: 0 .75rem; border: 2px solid var(--color-text); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font: 400 1rem var(--font-body); }
+  .calc__rest { margin-top: 1rem; }
+  html:not(.js) .calc__actions, html:not(.js) .calc__hint, html:not(.js) .calc__tabs { display: none; }
+  .calc__noscript { margin-top: 1rem; font-weight: 600; }
+  @media (max-width: 47.99rem) { .calc__actions > .btn { width: 100%; } }
+
+  @media (min-width: 48rem) {
+    .calc__plan { --dim: 6rem; --dim-gap: 1.25rem; --max-h: 24rem; }
+    .dim input { width: 5.75rem; }
+  }
+  @media (min-width: 48rem) and (max-width: 74.99rem) {
+    .calc__result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+    .calc__tabs { grid-column: 1 / -1; }
+    .calc__actions { margin-top: 1rem; }
+  }
+  @media (min-width: 75rem) {
+    .calc { padding-top: 2rem; }
+    .calc__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--gap); }
+    .calc__plan { grid-area: 1 / 4 / 2 / 13; justify-content: center; padding-left: 3.25rem; --max-h: clamp(19rem, 100svh - 31rem, 25.5rem); align-items: flex-end; min-height: calc(var(--max-h) + 4rem); }
+    .calc__hint, .calc__rest { grid-column: 4 / 13; padding-left: 10.5rem; }
+    .calc__hint { grid-row: 2; margin-top: .75rem; }
+    .calc__rest { grid-row: 3; margin-top: .25rem; max-width: none; }
+    .calc__result { grid-area: 1 / 1 / 4 / 4; margin-top: 0; align-self: end; }
+    .calc__extra-fields { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Motion: tiers rise from the ground on load; later only the new part settles in. */
+  .js .calc__canvas .s-new { transform-box: fill-box; transform-origin: 50% 100%; }
+  .js .calc__canvas svg.is-first .s-new { animation: tier-rise calc(var(--dur-draw) / 2) var(--ease-out) backwards; animation-delay: calc(var(--dur-draw) / 2 * var(--i) / var(--groups, 6)); }
+  .js .calc__canvas svg.is-update .s-new { animation: tier-settle 180ms var(--ease-out) backwards; animation-delay: calc(100ms * var(--i) / var(--groups, 6)); }
+  .js .calc__canvas svg.is-leaving { animation: plan-leave 200ms ease-out forwards; }
+  .js .calc__canvas svg.is-mode { animation: plan-lay 260ms var(--ease-out); transform-origin: 50% 100%; }
+  @keyframes tier-rise { from { opacity: 0; transform: scaleY(0); } }
+  @keyframes tier-settle { from { opacity: 0; transform: translateY(-14%); } }
+  @keyframes plan-leave { to { opacity: 0; } }
+  @keyframes plan-lay { from { opacity: 0; transform: scaleY(.6); } }
+  @media (max-width: 47.99rem) { .calc { --dur-draw: 450ms; } }
+  @media (prefers-reduced-motion: reduce) { .js .calc__canvas svg, .js .calc__canvas svg .s-new { animation: none !important; } .js .calc__canvas svg.is-leaving { display: none; } }
+</style>

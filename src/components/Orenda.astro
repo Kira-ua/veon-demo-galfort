@@ -1,0 +1,127 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import { futureNote, phone } from "../data/company";
+import frame from "../assets/photos/ryshtuvannya.webp";
+import tower from "../assets/photos/vyshka.webp";
+import cradle from "../assets/photos/lyulka.webp";
+import formwork from "../assets/photos/opalubka.webp";
+const specs = [
+  ["Секція вздовж стіни", "3 м, на замовлення 2 або 2,5 м"],
+  ["Ширина", "0,7 або 1,08 м"],
+  ["Ярус", "2,1 м"],
+  ["Стійка", "48 мм"],
+  ["Навантаження на настил", "500 кгс/м² за висоти до 40 м"],
+];
+---
+<Section id="orenda" rec="W-R005" class="section orenda">
+  <div class="container">
+    <div class="grid orenda__head">
+      <h2>Чотири види обладнання в&nbsp;оренду</h2>
+      <p class="lead">Не знаєте, що обрати? Назвіть роботу й розміри, решту підбере менеджер.</p>
+    </div>
+
+    <article class="grid main" id="orenda-ryshtuvannya">
+      <Photo class="main__photo" src={frame} alt="Синє рамне риштування біля жовтої стіни" sizes="(min-width: 90rem) 899px, (min-width: 75rem) 64vw, 100vw" />
+      <div class="main__text">
+        <h3>Риштування для фасадів</h3>
+        <p>Моделі Professional, Transformer, Standart і хрестове&nbsp;1.0.</p>
+        <a class="btn" href="#rozrakhunok" data-calc="facade">Порахувати фасад</a>
+        <FutureLink note={futureNote}>Усі моделі</FutureLink>
+      </div>
+      <details class="main__specs" open data-specs>
+        <summary><span>Рамне Professional</span></summary>
+        <table>
+          <caption class="visually-hidden">Розміри рамного риштування Professional</caption>
+          <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+      </details>
+      <p class="main__big">Забезпечуємо обладнанням і&nbsp;великі об’єкти: 5000&nbsp;м² і&nbsp;більше.</p>
+    </article>
+
+    <div class="grid rest">
+      <article class="tower" id="orenda-vyshky">
+        <Photo src={tower} tall alt="Пересувна вишка-тура біля будівлі" sizes="(min-width: 90rem) 437px, (min-width: 75rem) 31vw, 46vw" />
+        <div class="item__text">
+          <h3>Вишки-тури для приміщень і невеликих фасадів</h3>
+          <p>Little, Small, Universal, Etalon, Стандарт і Max. Пересуваються на колесах.</p>
+          <a class="btn btn--line" href={phone.href}>Запитати про вишку</a>
+        </div>
+      </article>
+      <article class="row" id="orenda-lyulky">
+        <Photo src={cradle} alt="Будівельна люлька біля багатоповерхівки" sizes="(min-width: 90rem) 552px, (min-width: 48rem) 48vw, 92vw" />
+        <div class="item__text">
+          <h3>Люльки для висотних фасадів</h3>
+          <p>Модель ZLP&nbsp;630, підвісна.</p>
+          <a class="btn btn--line" href={phone.href}>Запитати про люльку</a>
+        </div>
+      </article>
+      <article class="row" id="orenda-opalubka">
+        <Photo src={formwork} alt="Стійки й балки опалубки перекриття" sizes="(min-width: 90rem) 552px, (min-width: 48rem) 48vw, 92vw" />
+        <div class="item__text">
+          <h3>Опалубка для перекриттів і&nbsp;стін</h3>
+          <p>Горизонтальна для перекриттів, крупнощитова та дрібнощитова для стін.</p>
+          <a class="btn btn--line" href="#rozrakhunok" data-calc="slab">Порахувати перекриття</a>
+          <a class="link" href={phone.href}>Запитати про опалубку стін</a>
+        </div>
+      </article>
+    </div>
+    <p class="orenda__foot">Наявність на ваші дати підтверджує менеджер.</p>
+  </div>
+</Section>
+<script>
+  // On phones the table folds; without scripts it stays open.
+  const specs = document.querySelector<HTMLDetailsElement>("[data-specs]")!;
+  const phone = window.matchMedia("(max-width: 47.99rem)");
+  const fold = () => { specs.open = !phone.matches; };
+  fold();
+  phone.addEventListener("change", fold);
+</script>
+<style>
+  .orenda__head { margin-bottom: 2.5rem; align-items: end; }
+  h3 { text-wrap: balance; }
+  .main__text, .item__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .main__specs summary { display: flex; align-items: center; min-height: 3rem; font-weight: 600; cursor: pointer; list-style: none; }
+  .main__specs summary::-webkit-details-marker { display: none; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .75rem 0; border-top: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+  th { width: 45%; padding-right: 1rem; color: var(--color-muted); font-weight: 400; }
+  td { font-weight: 600; }
+  .main__big { font: 700 var(--text-h3)/1.15 var(--font-display); }
+  .orenda__foot { margin-top: 2.5rem; font-weight: 600; }
+  .rest { margin-top: 3.5rem; row-gap: 3rem; }
+  .row { display: grid; gap: 1rem; }
+
+  @media (max-width: 47.99rem) {
+    .main :global(.main__photo) { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+    .main__specs summary span { text-decoration: underline; text-underline-offset: .25em; }
+    .main__specs:not([open]) summary span::after { content: ": розміри"; }
+    .main__specs summary::before { content: "+"; width: 1em; }
+    .main__specs[open] summary::before { content: "−"; }
+    .tower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; row-gap: .75rem; }
+    .tower :global(.photo) { grid-row: 1 / 3; }
+    .tower .item__text { display: contents; }
+    .tower h3 { align-self: end; font-size: 1.625rem; }
+    .tower .btn { grid-column: 1 / -1; justify-self: start; margin-top: .25rem; }
+    .btn { padding-inline: 1rem; }
+  }
+  @media (min-width: 48rem) {
+    .main__specs summary { pointer-events: none; }
+    .row, .tower { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
+  }
+  @media (min-width: 48rem) and (max-width: 74.99rem) { .tower { display: grid; } }
+  @media (min-width: 75rem) {
+    .orenda__head { margin-bottom: 4rem; }
+    .orenda__head h2 { grid-column: 1 / 8; }
+    .orenda__head .lead { grid-column: 9 / 13; }
+    .main { row-gap: 1.5rem; }
+    .main > :global(.main__photo) { grid-area: 1 / 1 / 2 / 9; }
+    .main__text { grid-area: 1 / 9 / 2 / 13; align-self: start; }
+    .main__specs { grid-column: 1 / 13; }
+    .main__big { grid-area: 1 / 9 / 2 / 13; align-self: end; }
+    .rest { margin-top: 6rem; row-gap: 3rem; grid-template-rows: auto 1fr; }
+    .tower { grid-area: 1 / 1 / 3 / 5; display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; }
+    .row { grid-column: 5 / 13; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); align-items: end; }
+  }
+</style>

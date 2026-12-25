@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.png";
+import { menu, phone, phone2 } from "../data/company";
+---
+<header class="header" data-header data-rec="W-R010">
+  <div class="container header__row">
+    <a class="header__logo" href="#top"><Image src={logo} alt="Galfort, «Галицька Фортеця»: на початок" width={139} densities={[1, 2]} format="webp" loading="eager" /></a>
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>{menu.map((m) => <li><a href={m.href}>{m.text}</a></li>)}</ul>
+    </nav>
+    <a class="header__phone display" href={phone.href}>{phone.text}</a>
+    <button class="header__toggle" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu">Меню</button>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu__top container">
+    <button class="header__toggle" type="button" data-menu-close>Закрити</button>
+  </div>
+  <nav class="container" aria-label="Мобільне меню">
+    <ul>{menu.map((m) => <li><a class="display" href={m.href}>{m.text}</a></li>)}</ul>
+  </nav>
+  <p class="menu__phones container">
+    <a class="display" href={phone.href}>{phone.text}</a>
+    <a class="display" href={phone2.href}>{phone2.text}</a>
+  </p>
+</dialog>
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 30; background: var(--color-wall); transition: background-color var(--dur-fast); }
+  .header.is-stuck { background: var(--color-bg); box-shadow: 0 1px 0 var(--color-line); }
+  .header__row { display: flex; align-items: center; gap: .75rem; min-height: var(--header-h); }
+  .header.is-stuck .header__row { min-height: 4rem; }
+  .header__logo { flex: none; margin-right: auto; }
+  .header__logo img { width: auto; height: 2.75rem; }
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: 1.625rem; }
+  .header__nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; text-decoration: none; white-space: nowrap; text-underline-offset: .35em; transition: color var(--dur-fast); }
+  .header__phone { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.375rem; font-weight: 700; white-space: nowrap; text-decoration: none; transition: color var(--dur-fast); }
+  .header__toggle { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .625rem; border: 2px solid var(--color-text); border-radius: var(--radius); background: transparent; color: var(--color-text); font: 600 var(--text-label)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+  .header__toggle:active { transform: translateY(1px); }
+  :global(html:not(.js)) .header__toggle { display: none; }
+  @media (hover: hover) {
+    .header__nav a:hover { color: var(--color-accent-deep); text-decoration: underline; text-decoration-thickness: 2px; }
+    .header__phone:hover { color: var(--color-accent-deep); }
+    .header__toggle:hover { background: var(--color-text); color: var(--color-surface); }
+  }
+  @media (max-width: 22rem) { .header__logo img { height: 2.375rem; } .header__row { gap: .5rem; } .header__phone { font-size: 1.25rem; } }
+  @media (min-width: 75rem) {
+    .header__logo img { height: 3.25rem; }
+    .header__nav { display: block; }
+    .header__toggle { display: none; }
+    .header__phone { margin-left: 1rem; font-size: 1.5rem; }
+  }
+  .menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-wall); color: var(--color-text); overscroll-behavior: contain; }
+  .menu[open] { display: flex; flex-direction: column; animation: menu-in 180ms var(--ease-out); }
+  .menu::backdrop { background: var(--color-wall); }
+  @keyframes menu-in { from { opacity: 0; } }
+  .menu__top { display: flex; justify-content: flex-end; align-items: center; min-height: var(--header-h); flex: none; }
+  .menu nav { padding-top: 1rem; }
+  .menu nav a { display: flex; align-items: center; min-height: 3.25rem; font-size: 2.125rem; line-height: 1.1; text-decoration: none; }
+  .menu__phones { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: auto; padding-block: 1.5rem; }
+  .menu__phones a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.75rem; font-weight: 700; white-space: nowrap; }
+</style>

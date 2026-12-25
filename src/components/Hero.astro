@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import { phone } from "../data/company";
+---
+<Section id="top" rec="W-R002,W-R016,SEO-R002,SEO-R003,SEO-R007" class="hero">
+  <div class="container grid">
+    <h1>Оренда риштувань у&nbsp;Львові під розмір вашого фасаду</h1>
+    <div class="hero__side">
+      <p class="lead"><a href="#orenda-ryshtuvannya">Риштування</a>, <a href="#orenda-vyshky">вишки-тури</a>, <a href="#orenda-lyulky">люльки</a> й <a href="#orenda-opalubka">опалубка</a>. Львів та Івано-Франківськ.</p>
+      <p class="hero__actions">
+        <a class="btn" href="#rozrakhunok" data-calc>Порахувати площу</a>
+        <a class="btn btn--line" href={phone.href}>Подзвонити</a>
+      </p>
+    </div>
+  </div>
+</Section>
+<style is:global>
+  .hero { background: var(--color-wall); padding-top: calc(var(--header-h) + 1.25rem); }
+  .hero .grid { align-items: start; }
+  .hero h1 { text-wrap: balance; }
+  .hero__side { display: grid; gap: 1rem; }
+  .hero .lead a { text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color var(--dur-fast); }
+  @media (hover: hover) { .hero .lead a:hover { color: var(--color-accent-deep); text-decoration-thickness: 2px; } }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 47.99rem) {
+    .hero__actions .btn { flex: 1 1 auto; }
+    .hero__actions .btn:first-child { flex-grow: 2; }
+  }
+  @media (max-width: 22rem) { .hero__actions { flex-direction: column; } }
+  @media (min-width: 48rem) and (max-width: 74.99rem) { .hero__side { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; } }
+  @media (min-width: 75rem) {
+    .hero { padding-top: calc(var(--header-h) + 2rem); }
+    .hero h1 { grid-column: 1 / 10; }
+    .hero__side { grid-column: 10 / 13; }
+    .hero__actions { flex-direction: column; align-items: flex-start; }
+  }
+</style>

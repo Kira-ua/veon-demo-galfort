@@ -1,0 +1,36 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import { phone } from "../data/company";
+import ivy from "../assets/photos/plyushch.webp";
+---
+<Section id="dostavka-montazh" rec="W-R012" class="section delivery">
+  <div class="container grid">
+    <div class="delivery__text">
+      <h2>Привеземо, змонтуємо й&nbsp;демонтуємо</h2>
+      <h3>Монтаж і демонтаж</h3>
+      <p>Обладнання можна замовити разом із роботами на об’єкті.</p>
+      <h3>Доставка</h3>
+      <p>Власний транспорт, самовивіз, Нова пошта або Delivery. Спосіб для вашого замовлення погоджує менеджер.</p>
+      <a class="btn" href={phone.href}>Запитати про доставку й&nbsp;монтаж</a>
+    </div>
+    <Photo class="delivery__photo" src={ivy} tall alt="Риштування вздовж кам’яної будівлі, вкритої плющем" sizes="(min-width: 75rem) 42vw, 100vw" />
+  </div>
+</Section>
+<style is:global>
+  .delivery { container-type: inline-size; }
+  .delivery h3 { margin-top: 1.75rem; }
+  .delivery h3 + p { margin-top: .5rem; max-width: 46ch; }
+  .delivery .btn { margin-top: 2rem; }
+  .delivery__photo { margin-top: 1.5rem; }
+  @media (max-width: 74.99rem) { .delivery__photo { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
+  @media (min-width: 48rem) and (max-width: 74.99rem) { .delivery__photo.photo--tall { aspect-ratio: 10 / 7; } }
+  @media (min-width: 75rem) {
+    .delivery .grid { align-items: center; }
+    .delivery__text { grid-area: 1 / 7 / 2 / 13; }
+    .delivery h3 { margin-top: 2.5rem; }
+    .delivery .btn { margin-top: 2.5rem; }
+    .delivery__photo { grid-area: 1 / 1 / 2 / 6; margin-top: 0; margin-left: calc(-1 * max(var(--gutter), (100cqi - var(--container)) / 2 + var(--gutter))); border-radius: 0 var(--radius) var(--radius) 0; }
+    .delivery__photo.photo--tall { width: auto; max-height: 52rem; aspect-ratio: auto; height: min(52rem, 58cqi); }
+  }
+</style>

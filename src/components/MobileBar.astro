@@ -1,0 +1,15 @@
+---
+import { phone } from "../data/company";
+---
+<div class="bar" data-bar>
+  <a class="btn" href={phone.href}>Подзвонити</a>
+  <a class="btn btn--line" href="#rozrakhunok" data-calc>Порахувати</a>
+</div>
+<style is:global>
+  .bar { position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: .5rem var(--gutter) calc(.5rem + env(safe-area-inset-bottom)); background: var(--color-bg); box-shadow: 0 -1px 0 var(--color-line); transition: opacity 200ms, transform 200ms var(--ease-out), visibility 200ms; }
+  .js .bar { opacity: 0; visibility: hidden; transform: translateY(100%); }
+  .js .bar.is-shown { opacity: 1; visibility: visible; transform: none; }
+  .bar .btn { min-height: 3rem; }
+  @media (max-width: 47.99rem) { html:not(.js) body { padding-bottom: 4rem; } }
+  @media (min-width: 48rem) { .bar { display: none; } }
+</style>

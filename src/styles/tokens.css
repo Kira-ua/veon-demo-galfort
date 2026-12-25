@@ -1,0 +1,73 @@
+/* Hallmark · shape: drawing-led single page · genre: modern-minimal · theme: custom · job: hire · idea: "Риштування, яке стає під ваш фасад" · vibe: "сонячна жовта стіна, синє креслення, точні розміри"
+ * paper: #FAC71E wall, #F4F7FA ground · accent: #1867B2 · display: Fira Sans Extra Condensed · body: Fixel · hero: poster headline above a parametric facade drawing with inputs on its dimension lines · nav: single line on the wall · footer: light ground strip · imagery: client photos · signature: visitor types sizes on the drawing and the scaffold rebuilds
+ * axes: mid/grotesk-heavy/chromatic-blue · posture: full-palette · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the drawing had loose spacing on phones in the sketch; its height now follows the facade proportions */
+/* Hallmark · waive 7b · stamp says surface: absolute, contrast pairs pass · the approved palette names pure white for fields, for text on blue and for the sales section */
+/* Hallmark · waive 44c · hero: poster headline above the drawing, stamped · sections top and rozrakhunok share one yellow wall, so the first screen is headline plus calculator, 900px of 900 */
+/* Hallmark · waive 59 · every other gap is 176px or more · sections top and rozrakhunok are one yellow wall without a seam, the 22px gap sits inside it */
+/* Hallmark · dismissed 3 · the 4px lines on .steps are scaffold uprights carrying the 7px deck, drawn on every bay, not an accent stripe on a card */
+/* Hallmark · answered F4 · .btn--white is the same primary button inverted for the single blue field, never beside the ink one */
+/* Hallmark · answered F19 · 700 and 800 belong to the display face, 400 and 600 to the body face, both pairs set in the approved type scale */
+/* Hallmark · answered F20 · the flagged grid is the frame-scaffold block: photo, text and a full-width table, not a set of equal items */
+/* Client design tokens: filled only from design/concept.md. */
+:root {
+  --color-wall: #FAC71E;
+  --color-wall-light: #FFE07A;
+  --color-accent: #1867B2;
+  --color-accent-deep: #0F4C8A;
+  --color-text: #10253F;
+  --color-bg: #F4F7FA;
+  --color-surface: #FFFFFF;
+  --color-muted: #4A5C70;
+  --color-line: #73859A;
+  --color-error: #A3201B;
+
+  --font-display: "Fira Sans Extra Condensed", "FSEC Fallback", "Arial Narrow", sans-serif;
+  --font-body: "Fixel", system-ui, sans-serif;
+
+  --text-h1: clamp(2.25rem, 12vw, 2.9375rem);
+  --text-h2: clamp(2.125rem, 9.75vw, 2.375rem);
+  --text-h3: 1.75rem;
+  --text-lead: 1.125rem;
+  --text-md: 1.0625rem;
+  --text-label: .9375rem;
+  --text-field: 1.625rem;
+  --text-figure: 7rem;
+  --text-phone: 3.25rem;
+
+  --gutter: 1rem;
+  --gap: 1rem;
+  --container: 90rem;
+  --section: 5rem;
+  --header-h: 4rem;
+  --radius: 3px;
+  --deck: 7px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-draw: 700ms;
+}
+@media (min-width: 48rem) {
+  :root {
+    --text-h1: clamp(4rem, 8.3vw, 5.625rem);
+    --text-h2: 3.25rem;
+    --text-h3: 2rem;
+    --text-lead: 1.25rem;
+    --text-figure: 9.25rem;
+    --text-phone: 6rem;
+    --gutter: 2rem;
+    --gap: 1.5rem;
+    --section: 7.5rem;
+  }
+}
+@media (min-width: 75rem) {
+  :root {
+    --text-h1: clamp(4.75rem, 6.5vw, 5.875rem);
+    --text-h2: 4rem;
+    --text-h3: 2.125rem;
+    --text-phone: 7rem;
+    --gutter: 2.5rem;
+    --section: 8.5rem;
+    --header-h: 4.5rem;
+  }
+}

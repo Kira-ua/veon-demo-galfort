@@ -1,0 +1,30 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { futureNote, menu, socials } from "../data/company";
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__row">
+      <p class="footer__name display">ТОВ «Галицька Фортеця»</p>
+      <nav aria-label="Розділи сторінки, низ">
+        <ul>{menu.map((m) => <li><a href={m.href}>{m.text}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="footer__row footer__row--last">
+      <ul>{socials.map((s) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}</ul>
+      <FutureLink note={futureNote}>Політика конфіденційності</FutureLink>
+      <p>© 2026 Галицька Фортеця</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer { padding-block: 2.5rem 2rem; background: var(--color-bg); font-size: var(--text-label); }
+  .footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; }
+  .footer__row--last { margin-top: .75rem; color: var(--color-muted); }
+  .footer__name { font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .25em; text-decoration-thickness: 1px; transition: color var(--dur-fast); }
+  .footer :global(.future-link) { font-size: var(--text-label); font-weight: 400; }
+  .footer :global(.future-link__note) { top: auto; bottom: 100%; }
+  @media (hover: hover) { a:hover { color: var(--color-accent-deep); } }
+</style>

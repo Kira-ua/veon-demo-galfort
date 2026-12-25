@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import { email, phone, phone2 } from "../data/company";
+---
+<Section id="kontakty" rec="SEO-R009" class="section contacts">
+  <div class="container grid">
+    <h2>Назвіть розміри, ми підберемо обладнання</h2>
+    <div class="contacts__main">
+      <a class="contacts__phone display" href={phone.href}>{phone.text}</a>
+      <p class="contacts__also"><a class="link" href={phone2.href}>{phone2.text}</a> <a class="link" href={`mailto:${email}`}>{email}</a></p>
+      <p class="contacts__act">
+        <a class="btn" href={phone.href}>Подзвонити</a>
+        <a class="btn btn--line" href={`mailto:${email}`} data-contact-mail>Надіслати розміри</a>
+      </p>
+    </div>
+    <address>
+      <p><strong>Львів</strong><br />вул. Петлюри, 37А, офіс&nbsp;37</p>
+      <p><strong>Івано-Франківськ</strong><br />вул. Левинського, 2а</p>
+      <p><strong>Пн–Пт</strong><br />08:00–18:00</p>
+    </address>
+  </div>
+</Section>
+<style is:global>
+  .contacts { background: var(--color-wall); }
+  .contacts .grid { row-gap: 1.5rem; }
+  .contacts__phone { display: inline-block; font-size: min(var(--text-phone), 15.5vw); line-height: 1; white-space: nowrap; text-decoration: none; letter-spacing: -.01em; transition: color var(--dur-fast); }
+  @media (hover: hover) { .contacts__phone:hover { color: var(--color-accent-deep); } }
+  .contacts__also { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-top: .5rem; }
+  .contacts__also .link { font-size: var(--text-lead); }
+  .contacts__act { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+  .contacts address { display: grid; gap: 1.25rem; font-style: normal; }
+  @media (max-width: 47.99rem) { .contacts__act .btn { flex: 1 1 auto; } }
+  @media (min-width: 48rem) and (max-width: 74.99rem) { .contacts address { grid-template-columns: repeat(3, auto); justify-content: space-between; margin-top: 1rem; } }
+  @media (min-width: 75rem) {
+    .contacts .grid { row-gap: 3rem; }
+    .contacts h2 { grid-column: 1 / 9; }
+    .contacts__main { grid-column: 1 / 9; }
+    .contacts address { grid-column: 9 / 13; align-self: start; padding-top: .5rem; }
+    .contacts__act { margin-top: 1.5rem; }
+  }
+</style>
